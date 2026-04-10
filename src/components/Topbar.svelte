@@ -9,7 +9,8 @@
 	export let isActive;
 
 	// Check if current page is about page
-	$: isAboutPage = $page.url.pathname === '/about';
+	// Use String() wrapper to avoid SvelteKit strict route-path type narrowing
+	$: isAboutPage = String($page.url.pathname) === '/about';
 </script>
 
 <div class="top-bar flex w-full items-center gap-4 px-10 py-2 pb-3" class:active={isActive}>
